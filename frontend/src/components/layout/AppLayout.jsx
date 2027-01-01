@@ -93,12 +93,25 @@ function AppLayout() {
         </nav>
 
         <div className="border-t border-slate-100 p-4">
-          <button className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 hover:bg-slate-50">
+          <button
+            type="button"
+            onClick={() => window.location.assign('/settings')}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 hover:bg-slate-50"
+          >
             <Settings size={19} />
             Settings
           </button>
 
-          <div className="mt-3 flex items-center gap-3 rounded-lg bg-slate-50 p-3">
+          <NavLink
+            to="/account"
+            className={({ isActive }) =>
+              `mt-3 flex items-center gap-3 rounded-lg p-3 transition ${
+                isActive
+                  ? 'bg-blue-50'
+                  : 'bg-slate-50 hover:bg-slate-100'
+              }`
+            }
+          >
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-blue-700">
               <UserRound size={19} />
             </div>
@@ -111,7 +124,7 @@ function AppLayout() {
                 Personal Workspace
               </p>
             </div>
-          </div>
+          </NavLink>
         </div>
       </aside>
 
@@ -120,7 +133,10 @@ function AppLayout() {
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 md:px-8">
 
           <div className="flex items-center gap-3">
-            <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
+            <button
+              type="button"
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+            >
               <Menu size={22} />
             </button>
 
@@ -135,17 +151,29 @@ function AppLayout() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="rounded-full p-2 text-slate-500 hover:bg-slate-100">
+            <button
+              type="button"
+              className="rounded-full p-2 text-slate-500 hover:bg-slate-100"
+              onClick={() => window.location.assign('/jobs')}
+            >
               <Search size={20} />
             </button>
 
-            <button className="relative rounded-full p-2 text-slate-500 hover:bg-slate-100">
+            <button
+              type="button"
+              className="relative rounded-full p-2 text-slate-500 hover:bg-slate-100"
+            >
               <Bell size={20} />
             </button>
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
+            <NavLink
+              to="/account"
+              aria-label="My Account"
+              title="My Account"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700"
+            >
               U
-            </div>
+            </NavLink>
           </div>
 
         </header>
