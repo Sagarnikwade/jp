@@ -7,6 +7,8 @@ from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from rest_framework_simplejwt.tokens import RefreshToken
+
 from .serializers import LoginSerializer, UserProfileSerializer
 
 
@@ -30,11 +32,17 @@ class LoginView(APIView):
 
         user = serializer.validated_data["user"]
 
+        # Maintain existing Django session login
         login(request, user)
+
+        # Generate JWT tokens
+        refresh = RefreshToken.for_user(user)
 
         return Response(
             {
                 "message": "Login successful.",
+                "access": str(refresh.access_token),
+                "refresh": str(refresh),
                 "user": {
                     "id": user.id,
                     "username": user.username,
@@ -81,6 +89,10 @@ class CurrentUserView(APIView):
             "id": request.user.id,
             "username": request.user.username,
             "email": request.user.email,
+            "first_name": request.user.first_name,
+            "last_name": request.user.last_name,
+            "date_joined": request.user.date_joined,
+            "is_active": request.user.is_active,
             "profile": None,
         }
 

@@ -1,7 +1,7 @@
 
 import os
 from pathlib import Path
-
+from datetime import timedelta
 import dj_database_url
 from dotenv import load_dotenv
 from celery.schedules import crontab
@@ -232,8 +232,13 @@ SESSION_COOKIE_SECURE = os.getenv(
 # REST FRAMEWORK
 # ==========================================
 
+# ==========================================
+# REST FRAMEWORK
+# ==========================================
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
         "rest_framework.authentication.SessionAuthentication",
     ],
 
@@ -258,6 +263,13 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 20,
 }
 
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "AUTH_HEADER_TYPES": ("Bearer",),
+}
 
 # ==========================================
 # API DOCUMENTATION
