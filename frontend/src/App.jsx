@@ -10,6 +10,7 @@ import SavedJobs from './pages/SavedJobs'
 import Applications from './pages/Applications'
 import JobAlerts from './pages/JobAlerts'
 import Companies from './pages/Companies'
+import JobSources from './pages/JobSources'
 import Account from './pages/Account'
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
         <Route path="/applications" element={<Applications />} />
         <Route path="/job-alerts" element={<JobAlerts />} />
         <Route path="/companies" element={<Companies />} />
+        <Route path="/job-sources" element={<JobSources />} />
         <Route path="/account" element={<Account />} />
       </Route>
 

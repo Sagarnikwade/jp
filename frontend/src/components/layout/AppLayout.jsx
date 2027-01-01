@@ -7,6 +7,7 @@ import {
   FileCheck,
   Bell,
   Building2,
+  Database,
   Settings,
   Search,
   UserRound,
@@ -33,6 +34,7 @@ const navigation = [
     title: 'DISCOVER',
     items: [
       { name: 'Companies', path: '/companies', icon: Building2 },
+      { name: 'Job Sources', path: '/job-sources', icon: Database },
     ],
   },
 ]
@@ -40,9 +42,7 @@ const navigation = [
 function AppLayout() {
   return (
     <div className="min-h-screen bg-slate-50">
-
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex">
-
         <div className="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
             <BriefcaseBusiness size={22} />
@@ -129,9 +129,7 @@ function AppLayout() {
       </aside>
 
       <div className="lg:pl-64">
-
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 md:px-8">
-
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -175,13 +173,11 @@ function AppLayout() {
               U
             </NavLink>
           </div>
-
         </header>
 
         <main className="mx-auto max-w-[1600px] p-5 md:p-8">
           <Outlet />
         </main>
-
       </div>
     </div>
   )
