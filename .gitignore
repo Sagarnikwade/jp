@@ -1,0 +1,39 @@
+# Environment files
+.env
+**/.env
+.env.*
+
+# Python
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Django generated files
+backend/staticfiles/
+backend/media/
+*.log
+
+# Local database exports
+local_data.json
+companies.csv
+
+# Celery
+celerybeat-schedule*
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Git
+.git/

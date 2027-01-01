@@ -1,0 +1,14 @@
+
+Django>=5.2,<6.0
+djangorestframework>=3.16,<4.0
+django-filter>=25.1
+psycopg[binary]>=3.2
+django-cors-headers>=4.7
+celery[redis]>=5.5
+redis>=5.2
+python-dotenv>=1.1
+requests>=2.32
+beautifulsoup4>=4.13
+lxml>=5.4
+drf-spectacular>=0.28
+gunicorn>=23.0
