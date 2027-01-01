@@ -30,7 +30,15 @@ class Company(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.name)
+            base_slug = slugify(self.name)[:200] or "company"
+            slug = base_slug
+            counter = 1
+
+            while Company.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                counter += 1
+                slug = f"{base_slug}-{counter}"
+
+            self.slug = slug
 
         super().save(*args, **kwargs)
 
